@@ -4,14 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prime Clear Pest Control Services</title>
-
   <link rel="icon" type="image/png" href="Our logo.png">
-
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Open+Sans&display=swap" rel="stylesheet">
-
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-
-
   <style>
     :root {
       --green: #1B5E20;
@@ -47,27 +42,66 @@
       z-index: 1000;
     }
 
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     header img {
-      height: 60px;
+      height: 55px;
     }
 
     header h1 {
       font-family: 'Poppins', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       color: var(--green);
-      margin-left: 10px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
     }
 
     nav a {
       text-decoration: none;
       color: var(--text);
       font-weight: 600;
-      margin-left: 20px;
       transition: color .3s;
     }
 
     nav a:hover {
       color: var(--green);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px;
+      height: 18px;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: var(--green);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translateY(6px);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translateY(-6px);
     }
 
     .hero {
@@ -171,53 +205,53 @@
     }
 
     .service-card {
-  position: relative;
-  background: #fff;
-  padding: 30px;
-  border-radius: 14px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-  transition: all 0.4s ease;
-  overflow: hidden;
-  cursor: pointer;
-}
+      position: relative;
+      background: #fff;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: all 0.4s ease;
+      overflow: hidden;
+      cursor: pointer;
+    }
 
-.service-card img {
-  height: 200px;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  transition: all 0.4s ease;
-}
+    .service-card img {
+      height: 200px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      transition: all 0.4s ease;
+    }
 
-.service-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-}
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
 
-.service-card:hover img {
-  filter: brightness(0.7);
-  transform: scale(1.05);
-}
+    .service-card:hover img {
+      filter: brightness(0.7);
+      transform: scale(1.05);
+    }
 
-.service-card::after {
-  content: "Learn More";
-  position: absolute;
-  bottom: 20px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  opacity: 0;
-  color: #fff;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.3s ease;
-  z-index: 2;
-}
+    .service-card::after {
+      content: "Learn More";
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      opacity: 0;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      z-index: 2;
+    }
 
-.service-card:hover::after {
-  opacity: 1;
-}
+    .service-card:hover::after {
+      opacity: 1;
+    }
 
     .contact {
       text-align: center;
@@ -254,125 +288,280 @@
       margin-bottom: 10px;
     }
 
+    @media (max-width: 992px) {
+      section {
+        padding: 60px 30px;
+      }
+    }
+
     @media (max-width: 768px) {
-      .about, .why-choose-us {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+      }
+
+      .logo-area {
         flex-direction: column;
+        align-items: flex-start;
+      }
+
+      header img {
+        height: 45px;
+      }
+
+      header h1 {
+        font-size: 0.9rem;
+        line-height: 1.2;
+      }
+
+      .menu-toggle {
+        display: flex;
+        margin-left: auto;
+      }
+
+      nav {
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 100%;
+        flex-direction: column;
+        background: #fff;
         text-align: center;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-in-out;
+      }
+
+      nav.active {
+        max-height: 300px;
+      }
+
+      nav a {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        color: var(--green);
+        display: block;
+      }
+
+      nav a:hover {
+        background: var(--light-green);
+        color: #fff;
       }
 
       .hero {
-        padding: 0 20px;
-        text-align: center;
+        flex-direction: column;
         justify-content: center;
+        align-items: center;
+        height: auto;
+        padding: 40px 20px;
+        text-align: center;
       }
 
       .hero h1 {
-        font-size: 2rem;
+        font-size: 1.8rem;
+        line-height: 1.3;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .btn {
+        padding: 10px 18px;
+        font-size: 0.9rem;
+      }
+
+      .about, .why-choose-us {
+        flex-direction: column;
+        text-align: center;
+        gap: 25px;
+      }
+
+      .about img, .why-choose-us img {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .about-text, .why-text {
+        padding: 0 10px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .service-card {
+        padding: 20px;
+      }
+
+      .service-card img {
+        height: 170px;
+      }
+
+      .contact {
+        padding: 40px 20px;
+        border-radius: 10px;
+      }
+
+      .contact p {
+        font-size: 0.95rem;
+        line-height: 1.5;
+      }
+
+      footer {
+        font-size: 0.85rem;
+        padding: 20px 10px;
+      }
+
+      footer img {
+        height: 35px;
       }
     }
+
+    @media (max-width: 420px) {
+      .hero h1 {
+        font-size: 1.5rem;
+      }
+      .hero p {
+        font-size: 0.9rem;
+      }
+      header img {
+        height: 40px;
+      }
+    }
+
   </style>
 </head>
 <body>
 
-  <header>
+<header>
+  <div class="logo-area">
     <img src="Our logo.png" alt="Prime Clear Logo">
     <h1>PRIME CLEAR PEST CONTROL</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#why">Why Choose Us</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  </div>
 
-  <section class="hero" data-aos="fade-in">
-    <img src="Hero image.png" alt="Professional pest control technician fumigating house" class="hero-img">
-    <div class="hero-overlay"></div>
-    <div class="hero-content" data-aos="zoom-in" data-aos-delay="300">
-      <h1>Reliable Pest Control Solutions for Homes & Businesses</h1>
-      <p>Licensed • Eco-Friendly • Affordable • Guaranteed Results</p>
-      <a href="#contact" class="btn">Book Inspection Now</a>
+  <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav id="navMenu">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Choose Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+
+<section class="hero" data-aos="fade-in">
+  <img src="Hero image.png" alt="Professional pest control technician fumigating house" class="hero-img">
+  <div class="hero-overlay"></div>
+  <div class="hero-content" data-aos="zoom-in" data-aos-delay="300">
+    <h1>Reliable Pest Control Solutions for Homes & Businesses</h1>
+    <p>Licensed • Eco-Friendly • Affordable • Guaranteed Results</p>
+    <a href="#contact" class="btn">Book Inspection Now</a>
+  </div>
+</section>
+
+<section id="about" class="about" data-aos="fade-up">
+  <img src="About Us Image.png" alt="Prime Clear Pest Control Team">
+  <div class="about-text">
+    <h2>About Prime Clear Pest Control</h2>
+    <p>Prime Clear Pest Control Services has been in existence for over two years, providing reliable and effective solutions for residential, commercial, and industrial properties. Our team of certified professionals is dedicated to ensuring your environment is pest-free, safe, and healthy.</p>
+    <p>Our services come with a one-month warranty, meaning in the unlikely event pests reappear, we’ll treat your space again at no extra cost.</p>
+  </div>
+</section>
+
+<section id="services" data-aos="fade-up">
+  <h2>Our Professional Services</h2>
+  <div class="services">
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+      <img src="Service 1.png" alt="Inspection Services">
+      <h3>Thorough Inspections & Assessments</h3>
     </div>
-  </section>
-
-  <section id="about" class="about" data-aos="fade-up">
-    <img src="About Us Image.png" alt="Prime Clear Pest Control Team">
-    <div class="about-text">
-      <h2>About Prime Clear Pest Control</h2>
-      <p>Prime Clear Pest Control Services has been in existence for over two years, providing reliable and effective solutions for residential, commercial, and industrial properties. Our team of certified professionals is dedicated to ensuring your environment is pest-free, safe, and healthy.</p>
-      <p>Our services come with a one-month warranty, meaning in the unlikely event pests reappear, we’ll treat your space again at no extra cost.</p>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
+      <img src="Service 2.png" alt="Customized Treatments">
+      <h3>Customized Treatment Plans</h3>
     </div>
-  </section>
-
-  <section id="services" data-aos="fade-up">
-    <h2>Our Professional Services</h2>
-    <div class="services">
-      <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
-        <img src="Service 1.png" alt="Inspection Services">
-        <h3>Thorough Inspections & Assessments</h3>
-      </div>
-      <div class="service-card" data-aos="zoom-in" data-aos-delay="200">
-        <img src="Service 2.png" alt="Customized Treatments">
-        <h3>Customized Treatment Plans</h3>
-      </div>
-      <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
-        <img src="Service 3.png" alt="Eco Methods">
-        <h3>Eco-Friendly & Humane Pest Control</h3>
-      </div>
-      <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
-        <img src="Service 4.png" alt="Maintenance">
-        <h3>Regular Monitoring & Maintenance</h3>
-      </div>
-      <div class="service-card" data-aos="zoom-in" data-aos-delay="500">
-        <img src="Service 5.png" alt="Emergency">
-        <h3>Emergency Pest Removal Services</h3>
-      </div>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+      <img src="Service 3.png" alt="Eco Methods">
+      <h3>Eco-Friendly & Humane Pest Control</h3>
     </div>
-  </section>
-
-  <section id="why" class="why-choose-us" data-aos="fade-up">
-    <div class="why-text">
-      <h2>Why Choose Us?</h2>
-      <ul>
-        <li>Certified & Experienced Team</li>
-        <li>Eco-Safe Chemicals</li>
-        <li>Fast Response Time</li>
-        <li>One-Month Service Warranty</li>
-        <li>Affordable & Transparent Rates</li>
-      </ul>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="400">
+      <img src="Service 4.png" alt="Maintenance">
+      <h3>Regular Monitoring & Maintenance</h3>
     </div>
-    <img src="Why Choose Us Image.png" alt="Happy Family After Pest Control">
-  </section>
+    <div class="service-card" data-aos="zoom-in" data-aos-delay="500">
+      <img src="Service 5.png" alt="Emergency">
+      <h3>Emergency Pest Removal Services</h3>
+    </div>
+  </div>
+</section>
 
-  <section id="contact" class="contact" data-aos="fade-up">
-    <h2>Contact Us</h2>
-    <p>📍 No 8, Old Plaza, Ajibade, Mokola, Ibadan, Oyo State</p>
-    <p>📞 +234 813 055 5455 | 0805 232 5696</p>
-    <p>✉️ primeclearpestcontrolservices@gmail.com</p>
-    <p>⏰ Monday – Saturday: 8:00 AM – 7:00 PM</p>
-    <p>💬 Need pest control today? Send us a message — we’ll respond within minutes!</p>
-    <br>
-    <a href="tel:+2348130555455" class="btn">Call Now</a>
-    <a href="https://wa.me/2348130555455?text=Hello%20Prime%20Clear%20Pest%20Control%2C%20I%E2%80%99d%20like%20to%20book%20an%20inspection."
+<section id="why" class="why-choose-us" data-aos="fade-up">
+  <div class="why-text">
+    <h2>Why Choose Us?</h2>
+    <ul>
+      <li>Certified & Experienced Team</li>
+      <li>Eco-Safe Chemicals</li>
+      <li>Fast Response Time</li>
+      <li>One-Month Service Warranty</li>
+      <li>Affordable & Transparent Rates</li>
+    </ul>
+  </div>
+  <img src="Why Choose Us Image.png" alt="Happy Family After Pest Control">
+</section>
+
+<section id="contact" class="contact" data-aos="fade-up">
+  <h2>Contact Us</h2>
+  <p>📍 No 8, Old Plaza, Ajibade, Mokola, Ibadan, Oyo State</p>
+  <p>📞 +234 813 055 5455 | 0805 232 5696</p>
+  <p>✉️ primeclearpestcontrolservices@gmail.com</p>
+  <p>⏰ Monday – Saturday: 8:00 AM – 7:00 PM</p>
+  <p>💬 Need pest control today? Send us a message — we’ll respond within minutes!</p>
+  <br>
+  <a href="tel:+2348130555455" class="btn">Call Now</a>
+  <a href="https://wa.me/2348130555455?text=Hello%20Prime%20Clear%20Pest%20Control%2C%20I%E2%80%99d%20like%20to%20book%20an%20inspection."
    target="_blank"
    class="btn whatsapp">Chat on WhatsApp</a>
 
-  </section>
+</section>
 
-  <footer data-aos="fade-up">
-    <img src="Our logo.png" alt="Prime Clear Logo">
-    <p>© 2025 Prime Clear Pest Control Services. All rights reserved.</p>
-  </footer>
+<footer data-aos="fade-up">
+  <img src="Our logo.png" alt="Prime Clear Logo">
+  <p>© 2025 Prime Clear Pest Control Services. All rights reserved.</p>
+</footer>
 
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script>
-    AOS.init({
-      duration: 1000,
-      offset: 100,
-      once: true,
-      easing: 'ease-in-out',
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  menuToggle.addEventListener("click", () => {
+    menuToggle.classList.toggle("active");
+    navMenu.classList.toggle("active");
+  });
+
+  document.querySelectorAll("#navMenu a").forEach(link => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("active");
+      menuToggle.classList.remove("active");
     });
-  </script>
+  });
+
+  AOS.init({
+    duration: 1000,
+    offset: 100,
+    once: true,
+    easing: 'ease-in-out',
+  });
+</script>
 
 </body>
 </html>
